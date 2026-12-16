@@ -1,0 +1,9 @@
+launch-templates:
+  linux-large-probe:
+    resource-class: 'docker_linux_amd64/large'
+    image: 'ubuntu22.04-node20.11-v12'
+    init-steps:
+      - name: Checkout
+        uses: 'nrwl/nx-cloud-workflows/v4/workflow-steps/checkout/main.yaml'
+      - name: Install
+        script: npm install --no-audit --no-fund
