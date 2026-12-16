@@ -1,0 +1,12 @@
+﻿{
+  "name": "probe",
+  "root": ".",
+  "targets": {
+    "hw": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "uname -a; echo NPROC=$(nproc); free -m; head -n 4 /proc/meminfo; cat /sys/fs/cgroup/cpu.max 2>/dev/null || true; cat /sys/fs/cgroup/memory.max 2>/dev/null || true; python3 --version || true; node -v"
+      }
+    }
+  }
+}
